@@ -35,6 +35,8 @@
 
         .header img {
             height: 80px;
+            max-width: 100%;
+            object-fit: contain;
             margin-bottom: 20px;
         }
 
@@ -72,12 +74,21 @@
             color: #333;
         }
 
+        /* Обертка для таблицы для мобильных устройств */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 20px;
+        }
+
         /* Таблица для информации об исполнителе */
         .executor-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 14px;
-            margin-bottom: 20px;
+            min-width: 600px;
+            /* Минимальная ширина для таблицы, чтобы не сжималась в кашу */
             border: 1px solid #e0e0e0;
         }
 
@@ -111,7 +122,6 @@
             display: inline-block;
             padding: 12px 30px;
             background-color: #657b9d;
-            /* Цвет подобран под заголовок */
             color: #ffffff;
             text-decoration: none;
             font-size: 16px;
@@ -123,7 +133,39 @@
 
         .download-btn:hover {
             background-color: #4d5f7a;
-            /* Чуть темнее при наведении */
+        }
+
+        /* --- Адаптивность для мобильных телефонов --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+                /* Уменьшаем отступы по краям */
+            }
+
+            .header h1 {
+                font-size: 20px;
+                /* Уменьшаем заголовок */
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                /* В одну колонку */
+                gap: 5px;
+                /* Уменьшаем расстояние между элементами */
+            }
+
+            .details-grid .label {
+                margin-top: 10px;
+                /* Добавляем отступ сверху для разделения блоков */
+            }
+
+            .details-grid .label:first-child {
+                margin-top: 0;
+            }
+
+            .details-grid .value {
+                margin-bottom: 5px;
+            }
         }
     </style>
 </head>
@@ -132,7 +174,7 @@
 
     <div class="container">
         <div class="header">
-            <img src="изображение.png" alt="IITU Logo">
+            <img src="logo.png" alt="IITU Logo">
             <h1>JSC "International Information Technology University"</h1>
         </div>
 
@@ -167,36 +209,39 @@
             <u><em>Executor information</em></u>
         </div>
 
-        <table class="executor-table">
-            <thead>
-                <tr>
-                    <th>Full name</th>
-                    <th>Position</th>
-                    <th>Signature date and time</th>
-                    <th style="width: 50px;"></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Киикбаева Разия Максутовна</td>
-                    <td>department head (Office Registrar)</td>
-                    <td>04.10.2024 18:41</td>
-                    <td>
-                        <svg class="qr-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="3" y="3" width="7" height="7" rx="1" fill="#333" />
-                            <rect x="14" y="3" width="7" height="7" rx="1" fill="#333" />
-                            <rect x="3" y="14" width="7" height="7" rx="1" fill="#333" />
-                            <rect x="14" y="14" width="3" height="3" fill="#333" />
-                            <rect x="18" y="18" width="3" height="3" fill="#333" />
-                            <rect x="14" y="18" width="3" height="3" fill="#333" />
-                        </svg>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="executor-table">
+                <thead>
+                    <tr>
+                        <th>Full name</th>
+                        <th>Position</th>
+                        <th>Signature date and time</th>
+                        <th style="width: 50px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Киикбаева Разия Максутовна</td>
+                        <td>department head (Office Registrar)</td>
+                        <td>04.10.2024 18:41</td>
+                        <td>
+                            <svg class="qr-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="7" height="7" rx="1" fill="#333" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" fill="#333" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" fill="#333" />
+                                <rect x="14" y="14" width="3" height="3" fill="#333" />
+                                <rect x="18" y="18" width="3" height="3" fill="#333" />
+                                <rect x="14" y="18" width="3" height="3" fill="#333" />
+                            </svg>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
         <div class="download-container">
-            <a href="твой_файл.pdf" download="document_IITU.pdf" class="download-btn">Download</a>
+            <a target="_blank" href="document.pdf" download="document_IITU.pdf" class="download-btn">Download</a>
         </div>
     </div>
 
