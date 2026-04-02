@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Details - IITU</title>
+    <style>
+        /* Общие сбросы и настройки шрифта */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        /* Контейнер для центрирования контента */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Шапка с логотипом и названием */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header img {
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #657b9d;
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        /* Заголовки секций */
+        .section-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .section-title u {
+            font-style: italic;
+        }
+
+        /* Сетка для деталей заявки */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 15px 10px;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .details-grid .label {
+            font-weight: bold;
+        }
+
+        .details-grid .value {
+            color: #333;
+        }
+
+        /* Таблица для информации об исполнителе */
+        .executor-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .executor-table th,
+        .executor-table td {
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .executor-table th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+        }
+
+        /* Иконка QR кода в таблице */
+        .qr-icon {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        /* Контейнер и стили для кнопки скачивания */
+        .download-container {
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 40px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #657b9d;
+            /* Цвет подобран под заголовок */
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .download-btn:hover {
+            background-color: #4d5f7a;
+            /* Чуть темнее при наведении */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <img src="изображение.png" alt="IITU Logo">
+            <h1>JSC "International Information Technology University"</h1>
+        </div>
+
+        <div class="section-title">
+            <u><em>Application details</em></u>
+        </div>
+
+        <div class="details-grid">
+            <div class="label">Full name of student:</div>
+            <div class="value">Бауыржанұлы Дидар</div>
+
+            <div class="label">IIN:</div>
+            <div class="value">050329500209</div>
+
+            <div class="label">Application №:</div>
+            <div class="value">30666</div>
+
+            <div class="label">Application registration number:</div>
+            <div class="value">№10513</div>
+
+            <div class="label">Service name:</div>
+            <div class="value">справка по месту требования</div>
+
+            <div class="label">Application status:</div>
+            <div class="value">Issued</div>
+
+            <div class="label">Date and time of status assignment:</div>
+            <div class="value">05.10.2024 16:31</div>
+        </div>
+
+        <div class="section-title">
+            <u><em>Executor information</em></u>
+        </div>
+
+        <table class="executor-table">
+            <thead>
+                <tr>
+                    <th>Full name</th>
+                    <th>Position</th>
+                    <th>Signature date and time</th>
+                    <th style="width: 50px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Киикбаева Разия Максутовна</td>
+                    <td>department head (Office Registrar)</td>
+                    <td>04.10.2024 18:41</td>
+                    <td>
+                        <svg class="qr-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="7" height="7" rx="1" fill="#333" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" fill="#333" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" fill="#333" />
+                            <rect x="14" y="14" width="3" height="3" fill="#333" />
+                            <rect x="18" y="18" width="3" height="3" fill="#333" />
+                            <rect x="14" y="18" width="3" height="3" fill="#333" />
+                        </svg>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="download-container">
+            <a href="твой_файл.pdf" download="document_IITU.pdf" class="download-btn">Download</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
